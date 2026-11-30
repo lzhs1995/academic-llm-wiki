@@ -41,7 +41,7 @@ import time
 import urllib.parse
 import urllib.request
 
-SKILL_VERSION = "2.3.0"
+SKILL_VERSION = "2.3.1"
 OUTPUT_ENGINE_TAG = f"scanned-pdf-to-markdown/{SKILL_VERSION}"
 
 ROMAN_RE = re.compile(
@@ -615,6 +615,42 @@ def send_system_notification(title: str, message: str) -> bool:
     except Exception:
         pass
     return False
+
+
+def keep_awake_start() -> tuple[str, subprocess.Popen | None]:
+    """Hold off idle system sleep while converting; closing a laptop lid still sleeps the machine."""
+    sysname = platform.system()
+    try:
+        if sysname == "Darwin" and shutil.which("caffeinate"):
+            # -i idle sleep, -m disk sleep, -s system sleep on AC power; -w releases when this process exits
+            proc = subprocess.Popen(["caffeinate", "-ims", "-w", str(os.getpid())],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return "caffeinate", proc
+        if sysname == "Windows":
+            set_state = ctypes.windll.kernel32.SetThreadExecutionState
+            set_state.restype = ctypes.c_uint32
+            set_state(0x80000000 | 0x00000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED, held by this thread
+            return "SetThreadExecutionState", None
+    except Exception:
+        pass
+    return "unavailable", None
+
+
+def keep_awake_stop(method: str, proc: subprocess.Popen | None) -> None:
+    try:
+        if proc is not None:
+            proc.terminate()
+            proc.wait(timeout=5)
+        elif method == "SetThreadExecutionState":
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
+    except Exception:
+        pass
+
+
+def elapsed_wall_and_active(wall0: float, perf0: float) -> tuple[float, float]:
+    """perf_counter stops while macOS sleeps: wall-clock is what the user waited, active time is the OCR speed."""
+    active = time.perf_counter() - perf0
+    return round(max(active, time.time() - wall0), 2), round(active, 2)
 
 
 def chunk_is_valid(cpath: Path, expected_pages: int) -> bool:
@@ -1601,6 +1637,7 @@ def cmd_convert(
     chunk_targets = [(s, e, cdir / f"chunk_{s:04d}_{e:04d}.json") for s, e in chunks]
     selected_pages = sum(e - s + 1 for s, e, _ in chunk_targets)
     t0 = time.perf_counter()
+    wall0 = time.time()
     newly_computed_pages = 0
     completed_pages = 0
     status_lock = threading.Lock()
@@ -1628,8 +1665,8 @@ def cmd_convert(
         )
 
     def publish_status(state: str, extra: dict | None = None) -> None:
-        elapsed_now = round(time.perf_counter() - t0, 2)
-        live_spp = round(elapsed_now / newly_computed_pages, 2) if newly_computed_pages > 0 else rec["est_sec_per_page"]
+        elapsed_now, active_now = elapsed_wall_and_active(wall0, t0)
+        live_spp = round(active_now / newly_computed_pages, 2) if newly_computed_pages > 0 else rec["est_sec_per_page"]
         rem = max(0, selected_pages - completed_pages)
         payload = {
             "ok": state != "error",
@@ -1647,7 +1684,9 @@ def cmd_convert(
             "selected_pages": selected_pages,
             "newly_computed_pages": newly_computed_pages,
             "workers_used": eff_workers,
+            "keep_awake": awake_method,
             "elapsed_sec": elapsed_now,
+            "sleep_paused_sec": round(elapsed_now - active_now, 2),
             "live_sec_per_page": live_spp,
             "live_eta_sec": round(rem * live_spp, 1),
             "live_eta_min": round((rem * live_spp) / 60.0, 1),
@@ -1658,6 +1697,7 @@ def cmd_convert(
         write_json_atomic(cache_status_path, payload)
         write_json_atomic(job_status_path, payload)
 
+    awake_method, awake_proc = keep_awake_start()
     publish_status("running")
 
     assets_dir = target_md.parent / "assets" / book_slug
@@ -1738,7 +1778,8 @@ def cmd_convert(
         if sha256_file(pdf_real) != sha_before:
             raise RuntimeError("Source PDF modified unexpectedly during OCR")
 
-        elapsed = round(time.perf_counter() - t0, 2)
+        elapsed, active = elapsed_wall_and_active(wall0, t0)
+        paused = round(elapsed - active, 2)
         expected_v = total_pages if pages_spec.strip().lower() in ("", "all") else None
         ver = cmd_verify(target_md, expected_pages=expected_v)
 
@@ -1751,17 +1792,18 @@ def cmd_convert(
                 "tier": tier,
                 "workers": eff_workers,
                 "pages": newly_computed_pages,
-                "elapsed_sec": elapsed,
-                "sec_per_page": round(elapsed / newly_computed_pages, 3),
+                "elapsed_sec": active,  # awake time only, so a sleep does not slow future estimates
+                "sec_per_page": round(active / newly_computed_pages, 3),
                 "load_average_1m": load_average(),
                 "ram_available_gb": doc["ram_available_gb"],
             })
 
         notified = False
         if notify and (newly_computed_pages > 0 or elapsed > 5.0):
+            slept = f"（其中电脑睡眠或暂停约 {round(paused / 60.0, 1)} 分钟）" if paused >= 60 else ""
             notified = send_system_notification(
                 "扫描版 PDF 转 Markdown 已完成",
-                f"《{book_title}》已验收 {ver['verified_pages']} 页，耗时 {round(elapsed / 60.0, 1)} 分钟。",
+                f"《{book_title}》已验收 {ver['verified_pages']} 页，耗时 {round(elapsed / 60.0, 1)} 分钟{slept}。",
             )
 
         result = {
@@ -1781,7 +1823,10 @@ def cmd_convert(
             "chunk_size_used": eff_chunk,
             "elapsed_sec": elapsed,
             "elapsed_min": round(elapsed / 60.0, 2),
-            "sec_per_page": round(elapsed / max(1, newly_computed_pages or len(rendered)), 3),
+            "active_sec": active,
+            "sleep_paused_sec": paused,
+            "keep_awake": awake_method,
+            "sec_per_page": round(active / max(1, newly_computed_pages or len(rendered)), 3),
             "system_notification_sent": notified,
             "cost_rmb": 0.0,
             "llm_tokens_used": 0,
@@ -1793,6 +1838,8 @@ def cmd_convert(
     except Exception as exc:
         publish_status("error", {"error": str(exc)})
         raise
+    finally:
+        keep_awake_stop(awake_method, awake_proc)
 
 
 def spawn_background_convert(args: argparse.Namespace, raw_argv: list[str]) -> dict:

@@ -49,13 +49,15 @@ pdf2md convert "<PDF绝对路径>"
   ```
   跑完时系统会弹桌面通知。用户问进度或你要验收时运行 `pdf2md status "<PDF绝对路径>"`：`state` 为 `running` 时报 `completed_pages / selected_pages` 和 `live_eta_min`；`done` 时用其中的 `verification` 做第 4 步；`interrupted` 或 `error` 时如实告诉用户，重跑同一条 convert 会从断点继续。
 
+转换期间脚本自动阻止电脑空闲睡眠（Mac 用 `caffeinate`，Windows 用 `SetThreadExecutionState`，输出里的 `keep_awake` 写明用了哪种）。笔记本合盖仍会睡眠，长任务开始前提醒用户别合盖。
+
 可选参数：`--slug 文件名`、`--title 书名`、`--pdf-offset N`（只在用户明确告诉你"正文第 1 页是 PDF 第 N+1 页"时用；平常脚本自动推算）。
 
 ## 第 4 步：验收并如实汇报
 
 看 `convert` 输出或 `status` 里的 `verification`（也可单跑 `pdf2md verify "<md路径>" --expected-pages <总页数>`）。只有 `"ok": true` 且 `missing_pages` 为空才算完成。告诉用户：
 1. 输出文件绝对路径和 `sha256`；
-2. 验收页数（如 `545/545 页，0 漏页`）、实际耗时、`0` 元 / `0` Token；
+2. 验收页数（如 `545/545 页，0 漏页`）、实际耗时 `elapsed_min`（按墙钟算，含中途睡眠；`sleep_paused_sec` 大于 60 时一并说明电脑睡眠或暂停了多久）、`0` 元 / `0` Token；
 3. 页码情况：`book_page_basis_counts`。`numbering_breaks` 不为空时列出这些位置（页码在这里重新起头或跳号，如插图页、书末广告）。
 
 ## 页码标记怎么读

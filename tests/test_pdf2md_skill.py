@@ -5,7 +5,9 @@ from __future__ import annotations
 import importlib.util
 import os
 from pathlib import Path
+import platform
 import tempfile
+import time
 import unittest
 
 SKILL_SCRIPT = Path(os.environ.get("PDF2MD_SCRIPT") or
@@ -258,6 +260,28 @@ class TestPdf2MdSkill(unittest.TestCase):
             self.assertEqual(ver["non_empty_text_pages"], 2)
             self.assertEqual(ver["visual_assets_count"], 1)
             self.assertEqual(ver["missing_visual_assets"], [])
+
+    def test_elapsed_reports_wall_clock_and_awake_time(self):
+        # A 60 s gap between the clocks stands in for a machine that slept for a minute mid-run.
+        wall, active = pdf2md.elapsed_wall_and_active(time.time() - 100.0, time.perf_counter() - 40.0)
+        self.assertAlmostEqual(wall, 100.0, delta=1.0)
+        self.assertAlmostEqual(active, 40.0, delta=1.0)
+        # A wall clock set backwards never reports less than the awake time.
+        wall, active = pdf2md.elapsed_wall_and_active(time.time() + 30.0, time.perf_counter() - 10.0)
+        self.assertEqual(wall, active)
+
+    def test_keep_awake_holds_and_releases(self):
+        method, proc = pdf2md.keep_awake_start()
+        try:
+            if platform.system() == "Darwin":
+                self.assertEqual(method, "caffeinate")
+                self.assertIsNone(proc.poll())
+            elif platform.system() == "Windows":
+                self.assertEqual(method, "SetThreadExecutionState")
+        finally:
+            pdf2md.keep_awake_stop(method, proc)
+        if proc is not None:
+            self.assertIsNotNone(proc.poll())
 
 
 if __name__ == "__main__":
