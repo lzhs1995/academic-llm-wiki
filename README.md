@@ -53,7 +53,9 @@ academic-llm-wiki/
 ├── skills/
 │   ├── research-vault/SKILL.md      # 学术知识库读写与防幻觉规则技能包
 │   └── scanned-pdf-to-markdown/     # 扫描版/纯图片 PDF 一句话免费离线转带页码 Markdown 技能包（Mac + Windows）
-├── config/research-watch.json       # CHARLS / CFPS 官网每日 10:00 变更巡检配置
+├── config/
+│   ├── research-watch.json          # CHARLS / CFPS 官网每日 10:00 变更巡检配置
+│   └── global-agent-context/        # 三端（Claude / Codex / Antigravity）全局规则单源编译与一键安装模板（v1.0.0）
 ├── tools/                           # 零 AI 依赖的纯 Python 确定性校验与维护脚本
 │   ├── wiki-lint.py                 # 全库体检：双链/锚点 + YAML 契约 + Bases 过滤 + 引文联检
 │   ├── quote-check.py               # 逐字引文与来源版本一致性核验（防模型编造引文）
@@ -65,7 +67,8 @@ academic-llm-wiki/
 │   ├── build-research-nav.py        # 从卡片属性自动同步 wiki/index.md 路由目录
 │   └── launchd/                     # macOS 每日 10:00 自动巡检 LaunchAgent 模板
 ├── docs/
-│   └── scanned-pdf-ocr-guide.md     # 8 款扫描 PDF 转 Markdown 工具真书实测横评与三步操作手册
+│   ├── scanned-pdf-ocr-guide.md             # 8 款扫描 PDF 转 Markdown 工具真书实测横评与三步操作手册
+│   └── global-context-engineering-guide.md  # 三端全局 Context Engineering 实战指南与四份展开版配置模板
 └── tests/                           # 确定性工具链单元测试套件
 ```
 
@@ -93,8 +96,15 @@ ln -sfn ~/Documents/brain/skills/scanned-pdf-to-markdown ~/.agents/skills/scanne
 ln -sfn ~/Documents/brain/skills/scanned-pdf-to-markdown ~/.claude/skills/scanned-pdf-to-markdown
 ln -sfn ~/Documents/brain/skills/scanned-pdf-to-markdown ~/.gemini/skills/scanned-pdf-to-markdown
 ```
-在你的全局规则文件（如 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 或 WorkBuddy 的全局指令设置）中加一行薄入口即可：
+在你的全局规则文件（如 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md` 或 WorkBuddy 的全局指令设置）中加一行薄入口即可：
 > `涉及论文选题、方法数据复用、文稿润色或研究进度更新时，先读 ~/Documents/brain/CLAUDE.md 与 ~/Documents/brain/wiki/index.md（按需点名读 3–6 张卡）。`
+
+若希望一次性配齐 **Claude Code / Codex CLI / Antigravity CLI 三端全局 Context Engineering**（解决 Codex 不展开 `@路径` 导入、Antigravity 禁谄媚/覆盖 `<PLAN>` 免复述指令/画等宽线框表、Goal 防死循环熔断与四段式进度汇报，自动备份原有全局配置并支持一键回滚）：
+```bash
+# 一键编译同步至 ~/.claude/CLAUDE.md、~/.codex/AGENTS.md、~/.gemini/GEMINI.md
+python3 ~/Documents/brain/config/global-agent-context/sync_agent_context.py --sync
+```
+👉 **完整设计原理与四份手工复制展开版模板见：[docs/global-context-engineering-guide.md](./docs/global-context-engineering-guide.md)**（独立工具包说明见 [config/global-agent-context/README.md](./config/global-agent-context/README.md)）。
 
 ### 3. （可选）启用每日早上 10:00 自动检查 CHARLS / CFPS 官网更新（macOS）
 将 `tools/launchd/com.example.research-vault-watch.plist` 中的 `/ABSOLUTE/PATH/TO/brain` 替换为你的实际绝对路径，拷入 `~/Library/LaunchAgents/` 后加载。一旦官网页面发生更新，会自动写入 `.vault-meta/research-inbox/items/` 待办队列，下次开研究任务时提醒你查新。
