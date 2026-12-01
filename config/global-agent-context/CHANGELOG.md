@@ -1,18 +1,27 @@
 # Changelog — Global Agent Context Engineering Starter
 
+## v1.1.0 (2026-12-01)
+
+- **Distilled Full-Year Engineering & Research Principles**: Expanded `rules/common-core.md` with 9 high-frequency battle-tested rules distilled from 400+ real multi-agent workflows:
+  1. Human-usable deliverables & anti-black-box `1-2-3` manual operation steps;
+  2. Explicit `/plan` & "restate intent + boundaries before planning" contract;
+  3. Incremental merge of mid-task supplementary prompts without dropping original goals or running experiments;
+  4. End-to-end verification (`file written != live working`) & autonomous troubleshooting without offloading manual retests/reboots to the user;
+  5. Check existing skills/configs before reinventing wheels & never overwrite or hide unrelated features;
+  6. Four-axis cross-model plan/code review (`source code + live state + original goal + honest metrics`);
+  7. Open-source evaluation triad via `gh` CLI (`source + Issues + PRs`) before adopting into skills;
+  8. Permanent off-limits protection for agent session histories (`~/.codex`, `~/.claude`), local LLM weights (`~/.ollama`), and raw research data;
+  9. Cross-session module/chapter ownership check before modifying shared artifacts.
+
 ## v1.0.2 (2026-12-01)
 
-- **Relative `@import` Rewriting on Migration**: When migrating unmanaged `CLAUDE.md` or `GEMINI.md` into `~/.agents/rules/<client>-local.md`, relative `@path` and `@[label](path)` directives are automatically rewritten to absolute paths resolved against the original file's parent directory so imported rules never break silently.
-- **Large Legacy `AGENTS.md` Compatibility**: Base template line limits (`<= 180` lines) are checked independently from migrated `codex-local.md` content (which is checked against Codex's `32 KiB` byte ceiling with an advisory Context-Rot warning when total lines exceed `180`), and actionable guidance is printed on any validation error.
-- **Direct-Edit Detection on Managed Targets**: Tracks `last-sync-state.json` SHA-256 digests of generated targets; if a user or client `/memory` command edits `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md` directly, `--sync` prints a prominent warning with the exact backup path instead of silently overwriting.
-- **Post-Install `<client>-local.md` Edit Preservation on Rollback**: `manifest.json` records the creation SHA-256 of migrated `*-local.md` files; `--rollback` deletes untouched migrations cleanly, while archiving any user-edited `*-local.md` into the backup directory and printing its preserved path.
+- **Relative `@import` Rewriting on Migration**: Relative `@path` and `@[label](path)` directives in `CLAUDE.md` / `GEMINI.md` are rewritten to absolute paths on migration.
+- **Large Legacy `AGENTS.md` Compatibility, Direct-Edit SHA Warnings & Rollback Preservation**.
 
 ## v1.0.1 (2026-12-01)
 
-- **Security / Safety Fix (B1)**: Never write through symlinks; `--sync` records `os.readlink`, unlinks symlinks without touching `dotfiles` targets, and restores symlinks on `--rollback`.
-- **Zero-Loss Personal Rule Migration**: Pre-existing unmanaged rules automatically migrate into `~/.agents/rules/<client>-local.md` and stay active.
-- **Clean Manifest Rollback, Idempotency & Windows Docs**: Skips redundant backups when up to date, backs up `rules/` on `--overwrite-rules`, cleans newly created files on `--rollback`, and adds Windows `py` instructions.
+- **Security / Safety Fix (B1)**: Symlink-safe `--sync` and exact symlink `--rollback`, zero-loss personal rule migration (`<client>-local.md`), idempotency, and Windows `py` CLI docs.
 
 ## v1.0.0 (2026-12-01)
 
-- Initial public release of the single-source Context Engineering starter for `Claude Code`, `Codex CLI`, and `Antigravity CLI`.
+- Initial public release.

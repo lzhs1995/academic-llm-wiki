@@ -31,7 +31,12 @@ class TestGlobalAgentContext(unittest.TestCase):
         self.assertTrue(SCRIPT_PATH.is_file())
         self.assertTrue(GUIDE_PATH.is_file())
         version = (PKG_DIR / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "1.0.2")
+        self.assertEqual(version, "1.1.0")
+        common_txt = (PKG_DIR / "rules" / "common-core.md").read_text(encoding="utf-8")
+        for required in ("复述并说计划", "增量融合", "脱离 Agent 黑箱", "落盘 ≠ 生效", "四核铁律", "开源调研与 GitHub 三查规范"):
+            self.assertIn(required, common_txt)
+        for excluded in ("明文完整打印", "见 secrets"):
+            self.assertNotIn(excluded, common_txt)
         for name in ("common-core.md", "claude-extra.md", "codex-extra.md", "agy-extra.md"):
             self.assertTrue((PKG_DIR / "rules" / name).is_file(), f"Missing {name}")
 

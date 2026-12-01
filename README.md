@@ -55,7 +55,7 @@ academic-llm-wiki/
 │   └── scanned-pdf-to-markdown/     # 扫描版/纯图片 PDF 一句话免费离线转带页码 Markdown 技能包（Mac + Windows）
 ├── config/
 │   ├── research-watch.json          # CHARLS / CFPS 官网每日 10:00 变更巡检配置
-│   └── global-agent-context/        # 三端（Claude / Codex / Antigravity）全局规则单源编译与一键安装模板（v1.0.2）
+│   └── global-agent-context/        # 三端（Claude / Codex / Antigravity）全局规则单源编译与一键安装模板（v1.1.0）
 ├── tools/                           # 零 AI 依赖的纯 Python 确定性校验与维护脚本
 │   ├── wiki-lint.py                 # 全库体检：双链/锚点 + YAML 契约 + Bases 过滤 + 引文联检
 │   ├── quote-check.py               # 逐字引文与来源版本一致性核验（防模型编造引文）

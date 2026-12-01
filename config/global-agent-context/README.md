@@ -1,4 +1,4 @@
-# 三端 Agent 全局 Context Engineering 一键同步模板包（Claude Code · Codex · Antigravity · v1.0.2）
+# 三端 Agent 全局 Context Engineering 一键同步模板包（Claude Code · Codex · Antigravity · v1.1.0）
 
 本模板包将 `Claude Code`、`Codex CLI`、`Antigravity CLI` 三家工具的**全局个人偏好与输出规范**收口到单一维护目录 `~/.agents/rules/`，一键同步到三端配置文件，自动保留并接回你原有的个人规则，安全处理 `dotfiles` 软链，并强制校验行数上限以防止注意力稀释（Context Rot）。
 
@@ -57,7 +57,7 @@ py sync_agent_context.py --check
 py "$HOME\.local\bin\sync_agent_context.py" --sync
 ```
 
-如需一键恢复安装前的完整状态（含原软链还原与新创建文件清理）：
+如需一键恢复三端全局入口文件的安装前状态（还原原软链、清理新创建的三端全局入口文件，同时保留 `~/.agents/rules/` 下的规则与编辑过的 `<端>-local.md` 防误丢）：
 
 ```sh
 python3 sync_agent_context.py --rollback <备份时间戳或完整备份目录路径>

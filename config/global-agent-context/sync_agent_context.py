@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable single-source Context Engineering compiler for Claude Code, Codex CLI, and Antigravity CLI (v1.0.2)."""
+"""Portable single-source Context Engineering compiler for Claude Code, Codex CLI, and Antigravity CLI (v1.1.0)."""
 from __future__ import annotations
 
 import argparse
@@ -142,7 +142,7 @@ def render_targets(
             f"# [migrated-import] {ln}" if re.match(r"^\s*@\S+", ln) else ln
             for ln in locals_map["codex"].splitlines()
         )
-        codex_body += f"\n\n## 7. 本机原有个人规则（自动保留）\n\n{safe_codex_local}"
+        codex_body += f"\n\n## 8. 本机原有个人规则（自动保留）\n\n{safe_codex_local}"
 
     rendered = {
         "claude": f"{claude_body}\n\n{footer}",
