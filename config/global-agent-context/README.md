@@ -1,4 +1,4 @@
-# 三端 Agent 全局 Context Engineering 一键同步模板包（Claude Code · Codex · Antigravity · v1.0.1）
+# 三端 Agent 全局 Context Engineering 一键同步模板包（Claude Code · Codex · Antigravity · v1.0.2）
 
 本模板包将 `Claude Code`、`Codex CLI`、`Antigravity CLI` 三家工具的**全局个人偏好与输出规范**收口到单一维护目录 `~/.agents/rules/`，一键同步到三端配置文件，自动保留并接回你原有的个人规则，安全处理 `dotfiles` 软链，并强制校验行数上限以防止注意力稀释（Context Rot）。
 

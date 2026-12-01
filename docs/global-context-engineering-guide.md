@@ -1,7 +1,7 @@
-# 三端 Agent 全局 Context Engineering 实战指南与完整模板（Claude Code · Codex · Antigravity · v1.0.1）
+# 三端 Agent 全局 Context Engineering 实战指南与完整模板（Claude Code · Codex · Antigravity · v1.0.2）
 
 > **适用读者**：同时使用 `Claude Code`、`Codex CLI`、`Antigravity CLI`（或其中任意两款）进行日常研发、论文写作或多 Agent 协作的伙伴。  
-> **用法**：不想跑脚本的伙伴，可直接按需复制下方四段脱敏成品文本到自己电脑对应路径；想一键自动同步维护（自动识别保护 `dotfiles` 软链、自动保留接回你原有的个人规则）的伙伴，直接使用本仓库 [`config/global-agent-context/`](../config/global-agent-context/)（或 Release 附件 `agent-context-starter-v1.0.1.zip`）执行 `python3 sync_agent_context.py --sync`（Windows 执行 `py sync_agent_context.py --sync`）。
+> **用法**：不想跑脚本的伙伴，可直接按需复制下方四段脱敏成品文本到自己电脑对应路径；想一键自动同步维护（自动识别保护 `dotfiles` 软链、自动保留接回你原有的个人规则及相对 `@导入`）的伙伴，直接使用本仓库 [`config/global-agent-context/`](../config/global-agent-context/)（或 Release 附件 `agent-context-starter-v1.0.2.zip`）执行 `python3 sync_agent_context.py --sync`（Windows 执行 `py sync_agent_context.py --sync`）。
 
 ---
 
