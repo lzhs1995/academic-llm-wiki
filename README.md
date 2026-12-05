@@ -110,17 +110,19 @@ Agent 入口：[CLAUDE.md](CLAUDE.md)（`AGENTS.md`、`GEMINI.md` 是指向它�
 
 **交给 agent**
 
-> 把 https://github.com/lzhs1995/academic-llm-wiki 克隆到 ~/Documents/brain（该目录已存在就换一个新目录，不要覆盖），读其中的 CLAUDE.md 和 wiki/index.md，告诉我有哪些示范卡片、各记了什么，再跑一次 `python3 tools/wiki-lint.py --strict` 给我看结果。
+> 把 https://github.com/lzhs1995/academic-llm-wiki 克隆到 ~/Documents/brain（该目录已存在就换一个新目录，不要覆盖），读其中的 CLAUDE.md 和 wiki/index.md，告诉我有哪些示范卡片、各记了什么，再在克隆目录建 `.venv` 装 pyyaml，用它跑一次 `.venv/bin/python tools/wiki-lint.py --strict` 给我看结果。
 
-下面的命令假定克隆到 `~/Documents/brain`。该目录已存在时（例如你已有自己的知识库），换一个目录，并把后面命令和薄入口里的路径一起替换。
+下面的命令适用于 macOS 和 Linux，假定克隆到 `~/Documents/brain`。该目录已存在时（例如你已有自己的知识库），换一个目录，并把后面命令和薄入口里的路径一起替换。
 
 ### 1. 克隆并用 Obsidian 打开
 ```bash
 git clone https://github.com/lzhs1995/academic-llm-wiki.git ~/Documents/brain
 cd ~/Documents/brain
-pip install pyyaml
-python3 tools/wiki-lint.py --strict
+python3 -m venv .venv && .venv/bin/python -m pip install pyyaml
+.venv/bin/python tools/wiki-lint.py --strict
 ```
+依赖只装进克隆目录的 `.venv`，不动系统 Python（Homebrew 等受管的 Python 会拒绝直接 `pip install`）。后文本机命令都用 `.venv/bin/python`。
+
 打开 Obsidian → `Open folder as vault` → 选择 `~/Documents/brain`，点开 `00_研究总控台.md` 即可浏览示范卡片与 `Bases/` 动态表格。
 
 ### 2. 挂载跨 Agent 技能与全局入口（Claude Code / WorkBuddy / Codex / Antigravity）
@@ -170,7 +172,7 @@ Agent 会自动按四步协议完成：
    > `收尾，把这次确认的事实和新想法记进 brain`
 2. **随时在终端花 1 秒钟跑确定性结构与引文体检**：
    ```bash
-   cd ~/Documents/brain && python3 tools/wiki-lint.py --strict
+   cd ~/Documents/brain && .venv/bin/python tools/wiki-lint.py --strict
    ```
    示例输出：
    ```text
