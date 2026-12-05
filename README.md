@@ -1,10 +1,36 @@
+<div align="center">
+
+<!-- asset:pending assets/logo.svg assets/hero.svg -->
+
 # Academic LLM Wiki — 面向社科定量研究者的个人学术知识库架构
+
+**本地学术知识库模板：Agent 把核实过的结论写成 Markdown 卡片，用 Obsidian 浏览，再由纯 Python 脚本在不调用大模型的情况下检查链接、属性与引文。**
+
+**A local research-vault template for quantitative social scientists: agents keep verified findings as Markdown cards for Obsidian, and plain Python scripts check links, metadata and quotations without an LLM.**
+
+[![Wiki Lint & Deterministic Checks](https://github.com/lzhs1995/academic-llm-wiki/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lzhs1995/academic-llm-wiki/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
+![Obsidian 1.14+ for Bases](https://img.shields.io/badge/Obsidian-1.14%2B_for_Bases-7c3aed)
+[![Agent entry: CLAUDE.md](https://img.shields.io/badge/agent_entry-CLAUDE.md-555)](CLAUDE.md)
+
+[看视频](#demo) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check)
+
+</div>
 
 基于 Andrej Karpathy 提出的 **LLM Wiki** 思路搭建的本地学术研究知识库（Personal Research Vault）脚手架与确定性防幻觉工具链：
 
 - **项目结构**：**Obsidian** 当 IDE（给人看的前端浏览视图），**Claude Code / Codex / WorkBuddy / Antigravity** 等 Agent 当程序员（负责读写与维护），**本地 Markdown 文件夹**当代码库（持续积累可复用的研究资产）。
 - **人机关系**：**人**负责挑材料、提问题、做学术判断与最终拍板；**Agent** 负责在证据约束下摘要、互链、记账与自检。
 - **运作逻辑**：让 Agent 把真实项目里**读过、踩过坑、核实过**的结论写成结构化卡片存下来；下次开新会话先读目录与卡片，卡片不够再回查原稿或原始代码。
+
+<a id="demo"></a>
+
+## 视频演示
+
+<a href="https://www.youtube.com/watch?v=2HO0NvnPHAc"><img src="https://i.ytimg.com/vi/2HO0NvnPHAc/maxresdefault.jpg" alt="扫描书里的一句引文，怎样查回原页？" width="560"></a>
+<br><sub>扫描书里的一句引文，怎样查回原页？（1:42）· English / 繁體中文字幕</sub>
+
+跟着示例从 OCR 第 29 行查回 PDF 第 4 页、书内第 2 页，核对数字和句点，再保存带来源版本的摘录。
 
 ---
 
@@ -72,9 +98,19 @@ academic-llm-wiki/
 └── tests/                           # 确定性工具链单元测试套件
 ```
 
+Agent 入口：[CLAUDE.md](CLAUDE.md)（`AGENTS.md`、`GEMINI.md` 是指向它的软链接）、[research-vault 技能](skills/research-vault/SKILL.md)、[扫描 PDF 技能](skills/scanned-pdf-to-markdown/SKILL.md)。
+
 ---
 
+<a id="start"></a>
+
 ## 三、3 分钟快速上手
+
+**交给 agent**
+
+> 把 https://github.com/lzhs1995/academic-llm-wiki 克隆到 ~/Documents/brain，读其中的 CLAUDE.md 和 wiki/index.md，告诉我有哪些示范卡片、各记了什么，再跑一次 `python3 tools/wiki-lint.py --strict` 给我看结果。
+
+下面的命令假定克隆到 `~/Documents/brain`。该目录已存在时（例如你已有自己的知识库），换一个目录，并把后面命令和薄入口里的路径一起替换。
 
 ### 1. 克隆并用 Obsidian 打开
 ```bash
@@ -150,7 +186,39 @@ Agent 会自动按四步协议完成：
 
 ---
 
-## 五、参考与致谢
+<a id="boundaries"></a>
+
+## 五、不做什么
+
+- 不替你拍板选题。研究品味与可行性判断在人，知识库只帮你备料与排雷。
+- 校验不交给大模型：`wiki-lint.py` 和 `quote-check.py` 是确定性脚本。`quote-check` 只核文本、版本与定位一致性，科学解释另行复核；Bases 检查按过滤条件统计匹配的卡片，不检查 Obsidian 界面（输出里的 `UI not checked`）。
+- 每日官网巡检只把变化放进待办队列，不调用大模型；launchd 模板只适用于 macOS。
+- 扫描 PDF 技能首次使用时，经你同意后才在本机安装 MinerU 和模型（约 1.4 GB 磁盘）。MinerU 是 AGPL-3.0 许可，不随本仓分发。
+- `AGENTS.md`、`GEMINI.md` 只是指向 `CLAUDE.md` 的软链接；各客户端是否自动读取这些文件，本仓没有记录，以你所用客户端的实际加载为准。
+
+<a id="check"></a>
+
+## 六、自检
+
+CI（`Wiki Lint & Deterministic Checks`）在 push 到 main 和 pull request 时运行，用 Python 3.12：
+
+```bash
+pip install pyyaml
+python3 tools/wiki-lint.py --strict
+python3 -m unittest discover -s tests -v
+```
+
+`wiki-lint.py --strict` 的输出见上一节的示例。2026-12-05 对 `7d1ef2b` 重跑，输出与示例逐字相同，退出码 `0`。单元测试覆盖引文核验、来源登记、扫描 PDF 转换、官网巡检、白名单提交和全局规则同步，结尾如下：
+
+```text
+Ran 100 tests in 29.662s
+
+OK
+```
+
+---
+
+## 七、参考与致谢
 
 本架构在探索过程中参考并受益于以下优秀开源项目与理念：
 - **Andrej Karpathy** 关于 *LLM Wiki*（Obsidian as IDE, LLM as programmer, Markdown wiki as codebase）的讨论
@@ -158,6 +226,13 @@ Agent 会自动按四步协议完成：
 - [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) — Obsidian 官方 Agent Skills（Markdown、Bases、Canvas 规范）
 - [tobi/qmd](https://github.com/tobi/qmd) — 本地混合检索引擎（当卡片积累至百张以上规模时，可无缝接入做本地语义+关键词检索增强）
 
+## 相关项目
+
+- [thesis-refiner](https://github.com/lzhs1995/thesis-refiner)：以证据追溯精炼实证论文，用 NotebookLM 审阅冻结的 PDF 并在本地核验。
+- [officecli-word-revision](https://github.com/lzhs1995/officecli-word-revision)：学术 Word 修订、论文格式检查与 Zotero 域保留。
+- [yang-ppt-framework](https://github.com/lzhs1995/yang-ppt-framework)：按文体给研究框架图定框数预算，再用 PowerPoint 原生「一框一线」落地的 agent 技能。
+- [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown)：规划中的人大 bookdown 论文模板，尚无模板源码。
+
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE)。扫描 PDF 技能在本机安装的 MinerU 是 AGPL-3.0 许可的外部依赖，遵循其自身许可，不包含在本仓中。
