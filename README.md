@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- asset:pending assets/logo.svg assets/hero.svg -->
+<img src="assets/logo.svg" alt="academic-llm-wiki 标志：页签、研究卡与核验勾" width="80">
 
 # Academic LLM Wiki — 面向社科定量研究者的个人学术知识库架构
 
@@ -15,6 +15,8 @@
 
 [看视频](#demo) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check)
 
+<img src="assets/hero.svg" alt="示意图：研究者在 Obsidian 打开 00_研究总控台.md，从 Bases 查看三张表；Agent 初选 3–6 张相关卡片，核对原文并补充摘要与互链；确定性脚本 wiki-lint.py、quote-check.py、source_registry.py 不调用 LLM，检查结构、引文和来源定位" width="900">
+
 </div>
 
 基于 Andrej Karpathy 提出的 **LLM Wiki** 思路搭建的本地学术研究知识库（Personal Research Vault）脚手架与确定性防幻觉工具链：
@@ -28,7 +30,7 @@
 ## 视频演示
 
 <a href="https://www.youtube.com/watch?v=2HO0NvnPHAc"><img src="https://i.ytimg.com/vi/2HO0NvnPHAc/maxresdefault.jpg" alt="扫描书里的一句引文，怎样查回原页？" width="560"></a>
-<br><sub>扫描书里的一句引文，怎样查回原页？（1:42）· English / 繁體中文字幕</sub>
+<br><sub>扫描书里的一句引文，怎样查回原页？（1:42）· 英文 / 繁体中文字幕</sub>
 
 跟着示例从 OCR 第 29 行查回 PDF 第 4 页、书内第 2 页，核对数字和句点，再保存带来源版本的摘录。
 
@@ -108,7 +110,7 @@ Agent 入口：[CLAUDE.md](CLAUDE.md)（`AGENTS.md`、`GEMINI.md` 是指向它�
 
 **交给 agent**
 
-> 把 https://github.com/lzhs1995/academic-llm-wiki 克隆到 ~/Documents/brain，读其中的 CLAUDE.md 和 wiki/index.md，告诉我有哪些示范卡片、各记了什么，再跑一次 `python3 tools/wiki-lint.py --strict` 给我看结果。
+> 把 https://github.com/lzhs1995/academic-llm-wiki 克隆到 ~/Documents/brain（该目录已存在就换一个新目录，不要覆盖），读其中的 CLAUDE.md 和 wiki/index.md，告诉我有哪些示范卡片、各记了什么，再跑一次 `python3 tools/wiki-lint.py --strict` 给我看结果。
 
 下面的命令假定克隆到 `~/Documents/brain`。该目录已存在时（例如你已有自己的知识库），换一个目录，并把后面命令和薄入口里的路径一起替换。
 
@@ -150,7 +152,7 @@ python3 ~/Documents/brain/config/global-agent-context/sync_agent_context.py --sy
 > `把 "/path/to/扫描版书.pdf" 转成带页码的 Markdown 存进 brain/raw/books/`
 
 Agent 会自动按四步协议完成：
-1. **首次自动装好本地免费模型**（`MinerU 4.2` 轻量 ONNX，`0` 元 API 费、`0` 大模型 Token，转换质量与所选 Agent 模型贵贱完全无关）；
+1. **首次使用时经你同意后安装本地免费模型**（`MinerU 4.2` 轻量 ONNX，`0` 元 API 费、`0` 大模型 Token，转换质量与所选 Agent 模型贵贱完全无关）；
 2. **1 秒预估耗时**：短篇（≤1 分钟）直接出结果；长篇专著先报预估分钟数，获准后作为**后台子任务**执行，不阻塞当前对话；
 3. **带双页码落盘 + 自动断点续传**：自动存入 `raw/books/<书名>.md`，每页保留 `PDF p.X | 原书 p.Y` 双页码锚点与表格/注文，每 25 页独立存档，中断重跑秒级续传；
 4. **确定性自动验收并通知**：逐页核对 `1..N` 页无漏页后主动回报路径与耗时。
@@ -208,7 +210,7 @@ python3 tools/wiki-lint.py --strict
 python3 -m unittest discover -s tests -v
 ```
 
-`wiki-lint.py --strict` 的输出见上一节的示例。2026-12-05 对 `7d1ef2b` 重跑，输出与示例逐字相同，退出码 `0`。单元测试覆盖引文核验、来源登记、扫描 PDF 转换、官网巡检、白名单提交和全局规则同步，结尾如下：
+`wiki-lint.py --strict` 的输出见上一节的示例。2026-12-05 对 `7d1ef2b` 重跑，输出与示例逐字相同，退出码 `0`。单元测试覆盖引文核验、来源登记、扫描 PDF 转换、官网巡检、白名单提交和全局规则同步。下面是本机 Python 3.13 的运行结尾；用时随机器而变，CI 上同一提交约 3 秒：
 
 ```text
 Ran 100 tests in 29.662s
