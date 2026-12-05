@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="618" viewBox="0 0 1440 618" role="img" aria-labelledby="title desc">
+  <title id="title">研究知识库：谁读卡片，谁核证据？</title>
+  <desc id="desc">研究者在 Obsidian 查看三个 Bases 表；Agent 读索引后按任务选卡；确定性脚本检查结构、引文及来源。底部为仓库提供的示例输出。</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#172c32}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    .body{font-size:23px}.heading{font-size:32px;font-weight:700}.hint{font-size:20px;fill:#43575a}
+  </style>
+  <rect x="1" y="1" width="1438" height="616" rx="15" fill="#f8f8f2" stroke="#849996" stroke-width="2"/>
+  <text x="48" y="58" font-size="22" class="mono" fill="#24564f">academic-llm-wiki</text>
+  <text x="48" y="128" font-size="51" font-weight="700">谁读卡片，谁核证据？</text>
+  <text x="1392" y="55" text-anchor="end" class="hint">示意图 · 卡片为示范数据</text>
+  <path d="M48 157h1344" stroke="#a6b5b1"/>
+  <path d="M488 184v293M952 184v293" stroke="#c5cfca"/>
+  <g transform="translate(48 190)">
+    <rect x="0" y="0" width="66" height="48" rx="5" stroke="#205c55" stroke-width="3" fill="#e3eee8"/>
+    <path d="M1 14h64M20 15v31M0 26h66M0 36h66" stroke="#205c55" stroke-width="2"/>
+    <text x="0" y="101" class="heading">研究者 · Obsidian</text>
+    <text x="0" y="148" class="body">打开 00_研究总控台.md</text>
+    <text x="0" y="185" class="body">从 Bases/ 查看三张表</text>
+    <text x="0" y="227" class="hint">研究资产五维矩阵 · 新增长点雷达</text>
+    <text x="0" y="259" class="hint">文风与术语规则</text>
+  </g>
+  <g transform="translate(519 190)">
+    <path d="M0 6h33l5-5h26v43H0z" fill="#ebcdb1" stroke="#785037" stroke-width="2"/>
+    <path d="M4 17h31l5-5h29v35H4z" fill="#f4e5d4" stroke="#785037" stroke-width="2"/>
+    <path d="M14 25h43m-43 9h31" stroke="#785037" stroke-width="2"/>
+    <text x="0" y="101" class="heading">Agent · 读写卡片</text>
+    <text x="0" y="148" class="body">先读 <tspan class="mono">wiki/index.md</tspan></text>
+    <text x="0" y="185" class="body">初选 3–6 张任务相关的卡片</text>
+    <text x="0" y="227" class="hint">核对原文，补充摘要与互链</text>
+  </g>
+  <g transform="translate(981 190)">
+    <rect x="0" y="0" width="64" height="47" rx="5" fill="#e4edf1" stroke="#395873" stroke-width="3"/>
+    <path d="M12 12l10 10-10 10m18 1h20" fill="none" stroke="#395873" stroke-width="3"/>
+    <text x="0" y="101" class="heading">确定性脚本 · 无 LLM</text>
+    <text x="0" y="148" class="body mono">wiki-lint.py --strict</text>
+    <text x="0" y="185" class="body mono">quote-check.py</text>
+    <text x="0" y="222" class="body mono">source_registry.py</text>
+    <text x="0" y="259" class="hint">检查结构、引文和来源定位</text>
+  </g>
+  <rect x="32" y="490" width="1376" height="102" rx="7" fill="#173e3d"/>
+  <text x="55" y="526" font-size="19" style="fill:#bfdbd1">README 示例输出</text>
+  <text x="55" y="566" font-size="26" class="mono" style="fill:#fbfcf5">wiki-lint: 0 错误, 0 警告 | 活跃卡片 9 | 双链 44 | 本地链接 0</text>
+</svg>

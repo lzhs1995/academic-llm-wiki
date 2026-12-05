@@ -4,3 +4,4 @@ __pycache__/
 .vault-meta/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.venv/
