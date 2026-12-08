@@ -1,0 +1,25 @@
+academic-llm-wiki
+Copyright (c) 2026 Ruipeng Lu (lzhs1995)
+
+本仓库以 MIT 许可发布，全文见 LICENSE。
+
+本仓库不包含第三方程序的代码。以下软件由使用者自行安装，各自遵循其许可：
+
+- MinerU（https://github.com/opendatalab/MinerU）：扫描 PDF 技能经使用者同意后在独立
+  虚拟环境中安装 mineru>=4.2,<5，入库脚本调用其 mineru-kit parse。MinerU 4.x 采用
+  MinerU Open Source License，以 Apache License 2.0 为基础另附商用门槛和在线服务署名条款，
+  全文见 https://github.com/opendatalab/MinerU/blob/mineru-4.4.0-released/LICENSE.md 。
+- PyYAML（https://github.com/yaml/pyyaml）：MIT 许可，检查脚本用它解析卡片的 YAML 头。
+- Poppler 的 pdftoppm 与 pdfinfo：原页导出和页数统计时调用，需另行安装。
+
+README 相关项目一节对比的 AgriciDaniel/claude-obsidian 与 obsidianmd/obsidian-skills，
+本仓库只参考其思路与 Bases 文件写法，没有复制其代码或文件。整体思路来自 Andrej Karpathy
+关于 LLM Wiki 的讨论。
+
+README 图片来源：
+
+- assets/features-overview.png：2026-11-29 发布的演示片《扫描书里的一句引文，怎样查回原页？》
+  （https://www.youtube.com/watch?v=2HO0NvnPHAc）的六张源帧，只做裁切、缩放和标注。
+  片中示例书《Shelf Notes》为演示自制，文字与页面设计依 CC0 1.0 Universal 奉献至公众领域。
+- assets/architecture.svg/.png、assets/related-projects.svg/.png：按本仓源码为 README 绘制。
+- assets/logo.svg、assets/hero.svg：本仓原有图片。

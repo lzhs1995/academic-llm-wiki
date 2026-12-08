@@ -13,7 +13,7 @@
 ![Obsidian 1.14+ for Bases](https://img.shields.io/badge/Obsidian-1.14%2B_for_Bases-7c3aed)
 [![Agent entry: CLAUDE.md](https://img.shields.io/badge/agent_entry-CLAUDE.md-555)](CLAUDE.md)
 
-[看视频](#demo) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check)
+[看视频](#demo) · [功能](#features) · [架构](#architecture) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check) · [相关项目](#related-projects)
 
 <img src="assets/hero.svg" alt="示意图：研究者在 Obsidian 打开 00_研究总控台.md，从 Bases 查看三张表；Agent 初选 3–6 张相关卡片，核对原文并补充摘要与互链；确定性脚本 wiki-lint.py、quote-check.py、source_registry.py 不调用 LLM，检查结构、引文和来源定位" width="900">
 
@@ -33,6 +33,42 @@
 <br><sub>扫描书里的一句引文，怎样查回原页？（1:42）· 英文 / 繁体中文字幕</sub>
 
 跟着示例从 OCR 第 29 行查回 PDF 第 4 页、书内第 2 页，核对数字和句点，再保存带来源版本的摘录。
+
+<a id="features"></a>
+
+## 功能
+
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="图 1：演示片的六张画面。1 示例书四页，PDF 第 4 页印着书页 2；2 入库命令只转第 4 页、偏移量 2，MinerU basic 转写 1 页；3 转写文本第 22 行记 pdf_page 4、book_page 2，第 29 行是原句；4 原页核验工具导出 PDF 第 4 页的 250 dpi 图；5 摘录卡写入来源 ID、版本和 lines:29-29；6 quote-check.py 报 0 个问题"></p>
+
+图 1 取自演示片的六张源帧，编号对应下列各项。示例书《Shelf Notes》是为演示自制的 CC0 四页扫描样本。命令在提交 `79cab78` 上实际运行，此后 `tools/` 没有改动。
+
+1. **页码对照。** 扫描书前面常有不编号的封面和版本页。`--pdf-offset` 记下 PDF 页与书页之差：示例书 PDF 第 4 页印着书页 2，偏移量是 2。
+2. **扫描 PDF 按页入库。** [`tools/ingest-scanned-pdf.py`](tools/ingest-scanned-pdf.py) 只转 `--pages` 指定的页，默认每 32 页一块、两路并行交给 MinerU 识别，写成 `raw/books/<slug>.md`。转写前后核对原 PDF 的 SHA-256，原件变了就中止。
+3. **每页的页码锚点。** 转写文本每页开头一行注释，记 `pdf_page`、`book_page` 和识别到的 `ocr_page`。书页优先取 OCR 页码，识别不到时用偏移推算。示例里这行注释在第 22 行，原句在第 29 行。
+4. **按书页导出原页。** [`tools/verify-pdf-quote.py`](tools/verify-pdf-quote.py) 把书页加偏移换算成 PDF 页，用 Poppler 的 `pdftoppm` 导出 250 dpi PNG（默认存到 `.vault-meta/quote-renders/`），供人对照原页核字形和标点。
+5. **来源版本登记。** 入库时 [`tools/source_registry.py`](tools/source_registry.py) 为转写生成来源 ID 和版本号（来源与内容的 SHA-256），把内容存成 `.source-snapshots/` 下的不可变快照，并写入 `sources/manifest.json`。摘录卡在 `evidence` 里写 `source_id`、`version` 和 `locator`（如 `lines:29-29`）。
+6. **确定性引文检查。** [`tools/quote-check.py`](tools/quote-check.py) 按卡片声明的版本与定位取出快照文本，核对引文是否在其中。示例卡的结果是 `0 个问题 / 2 引用与证据项 / 1 页`。它只核文字、版本与定位，科学解释另行复核。
+
+图里没有拍到的：
+
+- [`tools/wiki-lint.py --strict`](tools/wiki-lint.py) 检查双链与锚点、卡片 YAML 契约和 `Bases/` 三张表的筛选条件，最后调用 `quote-check.py`。命令和输出见[自检](#check)与第四节。
+- [`tools/research-commit.py`](tools/research-commit.py) 只提交列名的文件。它核对 `--expected-head`，在隔离索引里导出候选树并跑 `wiki-lint.py --strict`，文件和 HEAD 都没变才提交。
+- [`tools/research-watch.py`](tools/research-watch.py) 按 `config/research-watch.json` 每日 10:00 检查 CHARLS、CFPS 官网。页面字节变化时存快照，并写入 `.vault-meta/research-inbox/items/`。`tools/launchd/` 有 macOS 定时模板。
+- [`tools/build-research-nav.py`](tools/build-research-nav.py) 按卡片 YAML 属性生成 `wiki/index.md`。
+
+<a id="architecture"></a>
+
+## 架构
+
+<p align="center"><a href="assets/architecture.svg"><img src="assets/architecture.png" width="100%" alt="图 2：academic-llm-wiki 架构。左列是扫描入库：原始 PDF、ingest-scanned-pdf.py、MinerU、raw/books 转写文本，旁边是 verify-pdf-quote.py 原页导出；中列是 wiki/ 卡片、source_registry.py 和 sources/manifest.json 与 .source-snapshots/；右列是 quote-check.py、wiki-lint.py --strict 和 research-commit.py；底部是 research-watch.py 和 build-research-nav.py；顶部是 Obsidian 里的研究者与 Agent"></a></p>
+
+图 2 按 `main` 上的源码绘制，每个方框都是仓库里的真实文件、脚本或外部程序。实线表示调用或写入，虚线表示读取或返回结果。
+
+- **扫描入库（1 → 2 → 3 → 4）。** 入库程序读取原 PDF 的指定页，调用装在独立 venv 里的 MinerU（`mineru-kit parse`），把返回的页面 JSON 拼成带页码注释的 `raw/books/<slug>.md`。
+- **来源登记（2 → 5 → 6）。** 入库程序把转写内容交给 `source_registry.publish_batch()`。登记表 `sources/manifest.json` 整份原子替换写入，内容另存为按来源 ID 与版本寻址的快照。
+- **卡片与检查（7 → 9 → 5，10 → 9，11 → 10）。** Agent 把核实过的结论写成 `wiki/` 卡片。`quote-check.py` 读取卡片里的引文和 `evidence`，交给 `validate_evidence()` 从快照取出定位文本核对。`wiki-lint.py --strict` 检查整库后调用 `quote-check.py`，`research-commit.py` 在候选树上跑同一检查，通过才提交。
+- **原页核验（1 → 8）。** 写直接引语前，`verify-pdf-quote.py` 从原 PDF 导出对应页的图片，由人对照字形和标点。
+- **浏览、路由与巡检（12、13）。** 研究者在 Obsidian 里看卡片和 `Bases/` 表。`build-research-nav.py` 由卡片属性生成 Agent 开工先读的 `wiki/index.md`。官网巡检独立运行，只把变化放进待办队列，不改卡片。
 
 ---
 
@@ -197,7 +233,7 @@ Agent 会自动按四步协议完成：
 - 不替你拍板选题。研究品味与可行性判断在人，知识库只帮你备料与排雷。
 - 校验不交给大模型：`wiki-lint.py` 和 `quote-check.py` 是确定性脚本。`quote-check` 只核文本、版本与定位一致性，科学解释另行复核；Bases 检查按过滤条件统计匹配的卡片，不检查 Obsidian 界面（输出里的 `UI not checked`）。
 - 每日官网巡检只把变化放进待办队列，不调用大模型；launchd 模板只适用于 macOS。
-- 扫描 PDF 技能首次使用时，经你同意后才在本机安装 MinerU 和模型（约 1.4 GB 磁盘）。MinerU 是 AGPL-3.0 许可，不随本仓分发。
+- 扫描 PDF 技能首次使用时，经你同意后才在本机安装 MinerU 和模型（约 1.4 GB 磁盘）。技能安装的 MinerU 4.x 采用 [MinerU Open Source License](https://github.com/opendatalab/MinerU/blob/mineru-4.4.0-released/LICENSE.md)（以 Apache-2.0 为基础，另附商用门槛和在线服务署名条款），不随本仓分发。
 - `AGENTS.md`、`GEMINI.md` 只是指向 `CLAUDE.md` 的软链接；各客户端是否自动读取这些文件，本仓没有记录，以你所用客户端的实际加载为准。
 
 <a id="check"></a>
@@ -230,7 +266,24 @@ OK
 - [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) — Obsidian 官方 Agent Skills（Markdown、Bases、Canvas 规范）
 - [tobi/qmd](https://github.com/tobi/qmd) — 本地混合检索引擎（当卡片积累至百张以上规模时，可无缝接入做本地语义+关键词检索增强）
 
+<a id="related-projects"></a>
+
 ## 相关项目
+
+<p align="center"><a href="assets/related-projects.svg"><img src="assets/related-projects.png" width="100%" alt="图 3：academic-llm-wiki 与相关项目。MinerU 是扫描 PDF 路径的可选依赖，PyYAML 是运行依赖，claude-obsidian 是同类项目，obsidian-skills 是 Bases 写法参考；本仓不是 fork，没有复制这些项目的代码或文件"></a></p>
+
+图 3 与下表的星数、许可证和最近提交于 2026-12-09 00:05（台北时间）用 GitHub API 查询，最近提交指默认分支最新提交的时间。本仓不是 fork（GitHub `fork` 字段为 false），没有复制下列项目的代码或文件。
+
+| 项目 | 关系 | 许可证 | ★ / 最近提交 | 共同点 | 差异 |
+| --- | --- | --- | --- | --- | --- |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | 可选运行依赖（扫描 PDF 路径） | MinerU Open Source License：Apache-2.0 加附加条款（GitHub 显示 NOASSERTION） | 84,886 / 2026-12-08 | 本仓调用它的 `mineru-kit parse` 做版面解析与 OCR | 本仓不改 MinerU，只在它的输出上加页码注释、来源登记和引文检查。扫描 PDF 技能在独立 venv 安装 `mineru>=4.2,<5` |
+| [yaml/pyyaml](https://github.com/yaml/pyyaml) | 运行依赖 | MIT | 2,992 / 2026-11-20 | 检查脚本用 `yaml.safe_load` 读卡片的 YAML 头 | 只作解析库使用；CI 用 `pip install pyyaml` 安装 |
+| [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | 同类项目 | MIT | 17,030 / 2026-12-03 | 都按 Karpathy 的 LLM Wiki 思路，让 Agent 维护纯 Markdown 的 Obsidian 知识库；都有链接与元数据检查 | 它是 Claude Code 插件（15 个 skill、3 个只读 agent），写入由事务核心统一执行；PDF 只记元数据、哈希和大小，不抽取正文，README 写明它不是事实核查工具。本仓面向社科定量研究，重点是扫描书入库、来源版本登记和逐字引文核对 |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 格式参考 | MIT | 57,333 / 2026-11-26 | `Bases/` 三个 `.base` 文件用同样的 `filters`、`views` 结构 | 它教 Agent 写 Obsidian Markdown、Bases 和 JSON Canvas。本仓只用 Bases 写法，`wiki-lint.py` 只核本仓用到的筛选条件，不检查界面 |
+
+核对来源：[MinerU LICENSE.md](https://github.com/opendatalab/MinerU/blob/b43b76e09c1b8693fbad199e88f416e61324cfa0/LICENSE.md) · [MinerU pyproject.toml 的 mineru-kit 入口](https://github.com/opendatalab/MinerU/blob/b43b76e09c1b8693fbad199e88f416e61324cfa0/pyproject.toml#L124) · [PyYAML safe_load](https://github.com/yaml/pyyaml/blob/29d7735966c3dbb9043bb3975a372d12f3e2fe75/lib/yaml/__init__.py#L117) · [claude-obsidian README 的 PDF 说明](https://github.com/AgriciDaniel/claude-obsidian/blob/c4caf861f34bb53a6ee427b3722775e9a6122334/README.md#L266) 与[限制说明](https://github.com/AgriciDaniel/claude-obsidian/blob/c4caf861f34bb53a6ee427b3722775e9a6122334/README.md#L367) · [obsidian-bases SKILL.md](https://github.com/obsidianmd/obsidian-skills/blob/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases/SKILL.md#L17) · 本仓 [tools/wiki_checks.py](tools/wiki_checks.py#L18) 与 [pdf2md.py](skills/scanned-pdf-to-markdown/scripts/pdf2md.py#L774)。
+
+同作者的其他项目：
 
 - [thesis-refiner](https://github.com/lzhs1995/thesis-refiner)：以证据追溯精炼实证论文，用 NotebookLM 审阅冻结的 PDF 并在本地核验。
 - [officecli-word-revision](https://github.com/lzhs1995/officecli-word-revision)：学术 Word 修订、论文格式检查与 Zotero 域保留。
@@ -239,4 +292,4 @@ OK
 
 ## License
 
-[MIT](./LICENSE)。扫描 PDF 技能在本机安装的 MinerU 是 AGPL-3.0 许可的外部依赖，遵循其自身许可，不包含在本仓中。
+[MIT](./LICENSE)。扫描 PDF 技能在本机安装的 MinerU 是外部依赖，遵循其自身许可（MinerU 4.x 为 MinerU Open Source License，以 Apache-2.0 为基础另附条款），不包含在本仓中。第三方组件与图片来源见 [NOTICE](NOTICE)。

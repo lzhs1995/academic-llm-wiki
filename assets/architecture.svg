@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="900" viewBox="0 0 1460 900">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1460" height="900" fill="#ffffff"/>
+<text x="30" y="36" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="bold" fill="#111827" text-anchor="start">academic-llm-wiki 架构（main 9cd70c9）</text>
+<text x="30" y="60" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#4b5563" text-anchor="start">人在 Obsidian 里看卡片，Agent 按 CLAUDE.md 读写 wiki/。入库、登记和检查都是不调用大模型的 Python 脚本。</text>
+<rect x="40" y="84" width="560" height="70" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="54" y="110" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">研究者 · Obsidian</text>
+<text x="54" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">打开 00_研究总控台.md 和 Bases/ 三张表，按文件夹与属性筛卡</text>
+<rect x="640" y="84" width="780" height="70" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="654" y="110" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Agent · Claude Code、Codex、Antigravity 等</text>
+<text x="654" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">先读 CLAUDE.md（AGENTS.md、GEMINI.md 是它的软链）和 wiki/index.md，再点名读 3–6 张卡</text>
+<rect x="40" y="190" width="320" height="84" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="60" cy="211" r="12" fill="#6d28d9"/>
+<text x="60" y="215.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="80" y="216" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">原始扫描 PDF</text>
+<text x="54" y="238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">只读输入</text>
+<text x="54" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">转写前后核对 SHA-256，变了即中止</text>
+<rect x="40" y="330" width="320" height="124" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="60" cy="351" r="12" fill="#c2410c"/>
+<text x="60" y="355.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="80" y="356" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">扫描入库</text>
+<text x="54" y="378" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/ingest-scanned-pdf.py</text>
+<text x="54" y="397" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">--pages 页段 · --pdf-offset 偏移</text>
+<text x="54" y="416" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">每 32 页一块，并行调用 MinerU</text>
+<text x="54" y="435" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">书页取 OCR 页码，缺失时用偏移推算</text>
+<rect x="400" y="350" width="250" height="100" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="420" cy="371" r="12" fill="#c2410c"/>
+<text x="420" y="375.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="440" y="376" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">MinerU 4.x（外部）</text>
+<text x="414" y="398" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">mineru-kit parse</text>
+<text x="414" y="417" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">装在独立 venv</text>
+<text x="414" y="436" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">由 pdf2md.py setup 安装</text>
+<rect x="40" y="510" width="320" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="60" cy="531" r="12" fill="#6d28d9"/>
+<text x="60" y="535.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="80" y="536" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">转写文本</text>
+<text x="54" y="558" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">raw/books/&lt;slug&gt;.md</text>
+<text x="54" y="577" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">每页一行页码注释：</text>
+<text x="54" y="596" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">pdf_page · book_page · ocr_page</text>
+<rect x="400" y="190" width="250" height="124" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="420" cy="211" r="12" fill="#c2410c"/>
+<text x="420" y="215.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="440" y="216" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">原页导出</text>
+<text x="414" y="238" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/verify-pdf-quote.py</text>
+<text x="414" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">书页 + 偏移 → PDF 页</text>
+<text x="414" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">pdftoppm 导出 250 dpi PNG</text>
+<text x="414" y="295" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">存入 .vault-meta/quote-renders/</text>
+<rect x="690" y="190" width="330" height="119" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="710" cy="211" r="12" fill="#6d28d9"/>
+<text x="710" y="215.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="730" y="216" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">知识卡片</text>
+<text x="704" y="238" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">wiki/**/*.md</text>
+<text x="704" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">papers · methods · datasets · variables</text>
+<text x="704" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">opportunities · style · status · prompts</text>
+<text x="704" y="295" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">evidence 记 source_id · version · locator</text>
+<rect x="690" y="400" width="330" height="119" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="710" cy="421" r="12" fill="#15803d"/>
+<text x="710" y="425.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="730" y="426" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">来源登记</text>
+<text x="704" y="448" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/source_registry.py</text>
+<text x="704" y="467" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">来源 ID：src- 加逻辑名哈希前 20 位</text>
+<text x="704" y="486" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">版本：来源与转写内容的 SHA-256</text>
+<text x="704" y="505" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">validate_evidence() 按版本与定位核对</text>
+<rect x="690" y="570" width="330" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="710" cy="591" r="12" fill="#6d28d9"/>
+<text x="710" y="595.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="730" y="596" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">登记表与快照</text>
+<text x="704" y="618" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">sources/manifest.json</text>
+<text x="704" y="637" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">.source-snapshots/&lt;来源 ID&gt;/&lt;版本&gt;/</text>
+<text x="704" y="656" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">登记表整份原子替换写入</text>
+<rect x="1060" y="190" width="360" height="100" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1080" cy="211" r="12" fill="#15803d"/>
+<text x="1080" y="215.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="1100" y="216" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">引文检查</text>
+<text x="1074" y="238" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/quote-check.py</text>
+<text x="1074" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">卡内引文与 evidence 对照登记版本</text>
+<text x="1074" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">报告问题数、引用与证据项数、页数</text>
+<rect x="1060" y="340" width="360" height="119" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1080" cy="361" r="12" fill="#15803d"/>
+<text x="1080" y="365.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<text x="1100" y="366" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">全库检查</text>
+<text x="1074" y="388" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/wiki-lint.py --strict</text>
+<text x="1074" y="407" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">双链与锚点 · YAML 卡片契约</text>
+<text x="1074" y="426" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Bases/ 三张表的筛选匹配数（不查界面）</text>
+<text x="1074" y="445" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">最后调用 quote-check.py</text>
+<rect x="1060" y="510" width="360" height="119" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="1080" cy="531" r="12" fill="#c2410c"/>
+<text x="1080" y="535.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">11</text>
+<text x="1100" y="536" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">白名单提交</text>
+<text x="1074" y="558" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/research-commit.py</text>
+<text x="1074" y="577" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">只收列名文件，核对 --expected-head</text>
+<text x="1074" y="596" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">隔离索引导出候选树，跑 wiki-lint --strict</text>
+<text x="1074" y="615" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">文件与 HEAD 都没变才 git commit</text>
+<rect x="40" y="710" width="610" height="100" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="60" cy="731" r="12" fill="#c2410c"/>
+<text x="60" y="735.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">12</text>
+<text x="80" y="736" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">官网巡检</text>
+<text x="54" y="758" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/research-watch.py</text>
+<text x="54" y="777" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">config/research-watch.json：CHARLS、CFPS 官网，每日 10:00</text>
+<text x="54" y="796" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">页面字节变化时存快照，写入 .vault-meta/research-inbox/items/</text>
+<rect x="690" y="710" width="730" height="81" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="710" cy="731" r="12" fill="#15803d"/>
+<text x="710" y="735.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">13</text>
+<text x="730" y="736" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">路由目录</text>
+<text x="704" y="758" font-family="Menlo, Consolas, PingFang SC, Hiragino Sans GB, Microsoft YaHei, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/build-research-nav.py</text>
+<text x="704" y="777" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">按卡片 YAML 属性生成 wiki/index.md；加 --write 才写入</text>
+<path d="M 200 274 L 200 330" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="210" y="306" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">读指定页</text>
+<path d="M 360 232 L 400 232" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="380" y="224" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">读原页</text>
+<path d="M 360 385 L 400 385" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="380" y="377" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">调用</text>
+<path d="M 400 425 L 360 425" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="377" y="443" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">JSON</text>
+<path d="M 200 454 L 200 510" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="210" y="486" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">写入</text>
+<path d="M 330 454 L 330 478 L 690 478" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="520" y="470" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">登记来源 publish_batch()</text>
+<path d="M 855 519 L 855 570" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="865" y="550" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">写入</text>
+<path d="M 960 570 L 960 519" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="970" y="550" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">读快照</text>
+<path d="M 855 154 L 855 190" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="865" y="177" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">写卡片（收尾口令）</text>
+<path d="M 720 190 L 720 172 L 560 172 L 560 154" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="600" y="167" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">浏览</text>
+<path d="M 1020 240 L 1060 240" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1040" y="232" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">读</text>
+<path d="M 1060 275 L 1040 275 L 1040 440 L 1020 440" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 1240 154 L 1240 190" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1250" y="177" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">运行检查</text>
+<path d="M 1240 340 L 1240 290" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1250" y="320" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">调用</text>
+<path d="M 1240 510 L 1240 459" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1250" y="490" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">在候选树上运行</text>
+<rect x="40" y="850" width="22" height="16" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="70" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">检查与登记程序</text>
+<rect x="183.0" y="850" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="213.0" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">执行程序与外部工具</text>
+<rect x="352.0" y="850" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="382.0" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">数据与本地文件</text>
+<rect x="495.0" y="850" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="525.0" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">人与 Agent</text>
+<path d="M 616.171875 858 L 652.171875 858" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="660.171875" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">调用 / 写入</text>
+<path d="M 746.984375 858 L 782.984375 858" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="790.984375" y="863" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">结果 / 读取</text>
+</svg>
