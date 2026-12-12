@@ -13,7 +13,7 @@
 ![Obsidian 1.14+ for Bases](https://img.shields.io/badge/Obsidian-1.14%2B_for_Bases-7c3aed)
 [![Agent entry: CLAUDE.md](https://img.shields.io/badge/agent_entry-CLAUDE.md-555)](CLAUDE.md)
 
-[看视频](#demo) · [功能](#features) · [架构](#architecture) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check) · [相关项目](#related-projects)
+[看视频](#demo) · [功能](#features) · [架构](#architecture) · [3 分钟上手](#start) · [不做什么](#boundaries) · [自检](#check) · [相关项目](#related-projects) · [更新日志](#changelog) · [引用](#citation) · [Star 历史](#star-history)
 
 <img src="assets/hero.svg" alt="示意图：研究者在 Obsidian 打开 00_研究总控台.md，从 Bases 查看三张表；Agent 初选 3–6 张相关卡片，核对原文并补充摘要与互链；确定性脚本 wiki-lint.py、quote-check.py、source_registry.py 不调用 LLM，检查结构、引文和来源定位" width="900">
 
@@ -289,6 +289,49 @@ OK
 - [officecli-word-revision](https://github.com/lzhs1995/officecli-word-revision)：学术 Word 修订、论文格式检查与 Zotero 域保留。
 - [yang-ppt-framework](https://github.com/lzhs1995/yang-ppt-framework)：按文体给研究框架图定框数预算，再用 PowerPoint 原生「一框一线」落地的 agent 技能。
 - [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown)：规划中的人大 bookdown 论文模板，尚无模板源码。
+
+<a id="changelog"></a>
+
+## 更新日志
+
+| 版本 | 改动 | 发布日期 |
+| --- | --- | --- |
+| [global-agent-context-v1.1.0](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.1.0) | 新增 9 项跨 agent 工程规则，加强交接与核验保护；随包测试 7/7、全库 100/100 通过。 | 2026-12-01 |
+| [global-agent-context-v1.0.2](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.0.2) | 迁入的相对导入改写为绝对路径，保留较长的既有本地规则；直接改生成文件时告警，回滚时保全已编辑的文件。 | 2026-12-01 |
+| [global-agent-context-v1.0.1](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.0.1) | 安装与回滚时保留既有软链和个人规则；改进重复同步与 Windows 说明。 | 2026-12-01 |
+| [global-agent-context-v1.0.0](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.0.0) | 发布三端全局规则编译工具、指南与模板，并加入确定性 CI 检查。 | 2026-12-01 |
+
+完整记录见 [CHANGELOG.md](CHANGELOG.md)（英文）与 [Releases](https://github.com/lzhs1995/academic-llm-wiki/releases)。
+
+<a id="citation"></a>
+
+## 引用
+
+如果 Academic LLM Wiki 对已发表的研究有帮助，请引用：
+
+```text
+Lu, R. (2026). Academic LLM Wiki (Version global-agent-context-v1.1.0) [Computer software]. https://github.com/lzhs1995/academic-llm-wiki
+```
+
+```bibtex
+@software{Lu_Academic_LLM_Wiki_2026,
+author = {Lu, Ruipeng},
+license = {MIT},
+month = dec,
+title = {{Academic LLM Wiki}},
+url = {https://github.com/lzhs1995/academic-llm-wiki},
+version = {global-agent-context-v1.1.0},
+year = {2026}
+}
+```
+
+GitHub 仓库侧栏的「Cite this repository」按钮会根据 [CITATION.cff](CITATION.cff) 给出相同的 APA 与 BibTeX 条目。
+
+<a id="star-history"></a>
+
+## Star 历史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/academic-llm-wiki&type=Date)](https://star-history.com/#lzhs1995/academic-llm-wiki&Date)
 
 ## License
 
