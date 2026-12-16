@@ -18,8 +18,9 @@ README 相关项目一节对比的 AgriciDaniel/claude-obsidian 与 obsidianmd/o
 
 README 图片来源：
 
-- assets/features-overview.png：2026-11-29 发布的演示片《扫描书里的一句引文，怎样查回原页？》
-  （https://www.youtube.com/watch?v=2HO0NvnPHAc）的六张源帧，只做裁切、缩放和标注。
-  片中示例书《Shelf Notes》为演示自制，文字与页面设计依 CC0 1.0 Universal 奉献至公众领域。
+- assets/features-overview.png：Obsidian 中的示例库实拍与同一原页的局部放大。
+  左侧摘录卡为演示重新排版，原始登记卡用于引文检查。扫描页来自演示视频
+  https://www.youtube.com/watch?v=2HO0NvnPHAc 配套的《Shelf Notes》样本。
+  该书的文字与页面设计依 CC0 1.0 Universal 奉献至公众领域。
 - assets/architecture.svg/.png、assets/related-projects.svg/.png：按本仓源码为 README 绘制。
 - assets/logo.svg、assets/hero.svg：本仓原有图片。
