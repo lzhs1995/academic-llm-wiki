@@ -38,16 +38,18 @@
 
 ## 功能
 
-<p align="center"><img src="assets/features-overview.png" width="100%" alt="图 1：演示片的六张画面。1 示例书四页，PDF 第 4 页印着书页 2；2 入库命令只转第 4 页、偏移量 2，MinerU basic 转写 1 页；3 转写文本第 22 行记 pdf_page 4、book_page 2，第 29 行是原句；4 原页核验工具导出 PDF 第 4 页的 250 dpi 图；5 摘录卡写入来源 ID、版本和 lines:29-29；6 quote-check.py 报 0 个问题"></p>
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="图 1。Obsidian 左侧摘录卡的第 29 行对应右侧扫描书的第 2 页。两处数字都是 17，maps 后都有英文句点。"></p>
 
-图 1 取自演示片的六张源帧，编号对应下列各项。示例书《Shelf Notes》是为演示自制的 CC0 四页扫描样本。命令在提交 `79cab78` 上实际运行，此后 `tools/` 没有改动。
+图 1 在独立的 Obsidian 示例库中对照《Shelf Notes》的摘录卡和扫描页。左侧标出摘录、页码和来源版本（1–3），右侧标出标题、数字和标点（4–6）。转写第 29 行对应 PDF 第 4 页，也就是书内第 2 页。放大下方原句，核对数字 17 和 `maps` 后的英文句点。
 
-1. **页码对照。** 扫描书前面常有不编号的封面和版本页。`--pdf-offset` 记下 PDF 页与书页之差：示例书 PDF 第 4 页印着书页 2，偏移量是 2。
-2. **扫描 PDF 按页入库。** [`tools/ingest-scanned-pdf.py`](tools/ingest-scanned-pdf.py) 只转 `--pages` 指定的页，默认每 32 页一块、两路并行交给 MinerU 识别，写成 `raw/books/<slug>.md`。转写前后核对原 PDF 的 SHA-256，原件变了就中止。
-3. **每页的页码锚点。** 转写文本每页开头一行注释，记 `pdf_page`、`book_page` 和识别到的 `ocr_page`。书页优先取 OCR 页码，识别不到时用偏移推算。示例里这行注释在第 22 行，原句在第 29 行。
-4. **按书页导出原页。** [`tools/verify-pdf-quote.py`](tools/verify-pdf-quote.py) 把书页加偏移换算成 PDF 页，用 Poppler 的 `pdftoppm` 导出 250 dpi PNG（默认存到 `.vault-meta/quote-renders/`），供人对照原页核字形和标点。
-5. **来源版本登记。** 入库时 [`tools/source_registry.py`](tools/source_registry.py) 为转写生成来源 ID 和版本号（来源与内容的 SHA-256），把内容存成 `.source-snapshots/` 下的不可变快照，并写入 `sources/manifest.json`。摘录卡在 `evidence` 里写 `source_id`、`version` 和 `locator`（如 `lines:29-29`）。
-6. **确定性引文检查。** [`tools/quote-check.py`](tools/quote-check.py) 按卡片声明的版本与定位取出快照文本，核对引文是否在其中。示例卡的结果是 `0 个问题 / 2 引用与证据项 / 1 页`。它只核文字、版本与定位，科学解释另行复核。
+这本四页扫描书是自制的 CC0 示例。图中为阅读方便重排了摘录卡。以下命令在提交 `79cab78` 上使用原始登记卡运行。
+
+- **页码对照。** 扫描书前面常有不编号的封面和版本页。`--pdf-offset` 记下 PDF 页与书页之差：示例书 PDF 第 4 页印着书页 2，偏移量是 2。
+- **扫描 PDF 按页入库。** [`tools/ingest-scanned-pdf.py`](tools/ingest-scanned-pdf.py) 只转 `--pages` 指定的页，默认每 32 页一块、两路并行交给 MinerU 识别，写成 `raw/books/<slug>.md`。转写前后核对原 PDF 的 SHA-256，原件变了就中止。
+- **每页的页码锚点。** 转写文本每页开头一行注释，记 `pdf_page`、`book_page` 和识别到的 `ocr_page`。书页优先取 OCR 页码，识别不到时用偏移推算。示例里这行注释在第 22 行，原句在第 29 行。
+- **按书页导出原页。** [`tools/verify-pdf-quote.py`](tools/verify-pdf-quote.py) 把书页加偏移换算成 PDF 页，用 Poppler 的 `pdftoppm` 导出 250 dpi PNG（默认存到 `.vault-meta/quote-renders/`），供人对照原页核字形和标点。
+- **来源版本登记。** 入库时 [`tools/source_registry.py`](tools/source_registry.py) 为转写生成来源 ID 和版本号（来源与内容的 SHA-256），把内容存成 `.source-snapshots/` 下的不可变快照，并写入 `sources/manifest.json`。摘录卡在 `evidence` 里写 `source_id`、`version` 和 `locator`（如 `lines:29-29`）。
+- **确定性引文检查。** [`tools/quote-check.py`](tools/quote-check.py) 按卡片声明的版本与定位取出快照文本，核对引文是否在其中。示例卡的结果是 `0 个问题 / 2 引用与证据项 / 1 页`。它只核文字、版本与定位，科学解释另行复核。
 
 图里没有拍到的：
 
