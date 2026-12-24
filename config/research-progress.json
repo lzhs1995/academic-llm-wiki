@@ -1,0 +1,7 @@
+{
+  "demo-panel": {
+    "id": "example-family-panel",
+    "title": "示例 · 两次访问中能否认出同一个孩子",
+    "watch": ["reports/demo/family-panel.md"]
+  }
+}

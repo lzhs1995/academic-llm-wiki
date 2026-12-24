@@ -1,5 +1,11 @@
 # Changelog — Global Agent Context Engineering Starter
 
+## v1.2.0 (2026-12-25)
+
+- Document who verifies a progress update, shared-folder scoped enrollment (`scope="shared"`), and preserving each project's existing rule entry point.
+- Use configurable `40 GB` maintenance and `20 GB` write thresholds in the example; note that the starter installs Markdown guidance only (no global hooks installed).
+- Clarify client-scoped plan output phrasing and keep generated-file checks separate from live client loading verification.
+
 ## v1.1.0 (2026-12-01)
 
 - **Distilled Full-Year Engineering & Research Principles**: Expanded `rules/common-core.md` with 9 high-frequency battle-tested rules distilled from 400+ real multi-agent workflows:

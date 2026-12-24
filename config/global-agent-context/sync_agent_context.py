@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable single-source Context Engineering compiler for Claude Code, Codex CLI, and Antigravity CLI (v1.1.0)."""
+"""Portable single-source Context Engineering compiler for Claude Code, Codex CLI, and Antigravity CLI (v1.2.0)."""
 from __future__ import annotations
 
 import argparse
