@@ -2,6 +2,19 @@
 
 All notable changes to Academic LLM Wiki are recorded here. Each entry links to a tagged GitHub release.
 
+## [Unreleased] (planned `v0.2.0`)
+
+### Added
+
+- Deterministic project progress dashboard (`tools/research-progress.py`) with four-question verification, explicit maintainer review tokens (`--review`), read-only live status lookup (`--current`), scheduled refresh (`--scheduled`), and macOS launchd template (`tools/launchd/com.example.research-progress.plist`).
+- Cross-domain project registration and bounded discovery in `tools/research-watch.py`: controller-verified `register-project` separating exclusive roots (`scope="exclusive"`) from shared folders (`scope="shared"` + bounded `watch_patterns`), historical `watch` paths no longer claim whole directories, top-level and date-prefixed milestone discovery, per-parent scan quotas with breadth-first traversal, and sensitive/credential/microdata rejection.
+- Synthetic `demo-panel` project example (`reports/demo/family-panel.md`, `wiki/status/projects/demo-panel.md`, `config/research-progress.json`), discovery template (`config/research-discovery.example.json`), and practical guides (`docs/research-progress.md`, `docs/auto-deposit-and-discovery.md`).
+- Full regression test coverage for progress review, automatic enrollment, shared-directory isolation, quota fairness, and cross-domain scenarios (173 tests total).
+
+### Changed
+
+- Updated `config/global-agent-context/` starter templates and guide to `v1.2.0` (configurable `40 GB` / `20 GB` disk examples, shared-directory enrollment guidance, and explicit separation of file checks from live client loading).
+
 ## [global-agent-context-v1.1.0] - 2026-12-01
 
 ### Added

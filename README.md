@@ -55,7 +55,8 @@
 
 - [`tools/wiki-lint.py --strict`](tools/wiki-lint.py) 检查双链与锚点、卡片 YAML 契约和 `Bases/` 三张表的筛选条件，最后调用 `quote-check.py`。命令和输出见[自检](#check)与第四节。
 - [`tools/research-commit.py`](tools/research-commit.py) 只提交列名的文件。它核对 `--expected-head`，在隔离索引里导出候选树并跑 `wiki-lint.py --strict`，文件和 HEAD 都没变才提交。
-- [`tools/research-watch.py`](tools/research-watch.py) 按 `config/research-watch.json` 每日 10:00 检查 CHARLS、CFPS 官网。页面字节变化时存快照，并写入 `.vault-meta/research-inbox/items/`。`tools/launchd/` 有 macOS 定时模板。
+- [`tools/research-progress.py`](tools/research-progress.py) 对照 `config/research-progress.json` 跟踪在研项目四问（能用、还缺、接下来、待决定），支持 `--current` 只读查询原件、`--review` 原主控复核令牌与 `--scheduled` 定时刷新，并在首页渲染未登记线索折叠区。
+- [`tools/research-watch.py`](tools/research-watch.py) 除按 `config/research-watch.json` 每日 10:00 检查 CHARLS、CFPS 官网变化外，还支持原主控正式交付登记（`register-project`，区分 `exclusive` 独占目录与 `shared` 共享目录受限模式）和只读跨目录查漏（`discover-projects`，支持父目录顶层与日期前缀交接、每父目录独立配额与浅层优先防饥饿、凭据/私钥/个案阻断）。`tools/launchd/` 提供 macOS 定时模板。
 - [`tools/build-research-nav.py`](tools/build-research-nav.py) 按卡片 YAML 属性生成 `wiki/index.md`。
 
 <a id="architecture"></a>
@@ -70,7 +71,7 @@
 - **来源登记（2 → 5 → 6）。** 入库程序把转写内容交给 `source_registry.publish_batch()`。登记表 `sources/manifest.json` 整份原子替换写入，内容另存为按来源 ID 与版本寻址的快照。
 - **卡片与检查（7 → 9 → 5，10 → 9，11 → 10）。** Agent 把核实过的结论写成 `wiki/` 卡片。`quote-check.py` 读取卡片里的引文和 `evidence`，交给 `validate_evidence()` 从快照取出定位文本核对。`wiki-lint.py --strict` 检查整库后调用 `quote-check.py`，`research-commit.py` 在候选树上跑同一检查，通过才提交。
 - **原页核验（1 → 8）。** 写直接引语前，`verify-pdf-quote.py` 从原 PDF 导出对应页的图片，由人对照字形和标点。
-- **浏览、路由与巡检（12、13）。** 研究者在 Obsidian 里看卡片和 `Bases/` 表。`build-research-nav.py` 由卡片属性生成 Agent 开工先读的 `wiki/index.md`。官网巡检独立运行，只把变化放进待办队列，不改卡片。
+- **浏览、路由与巡检（12、13）。** 研究者在 Obsidian 里看卡片和 `Bases/` 表。`build-research-nav.py` 由卡片属性生成 Agent 开工先读的 `wiki/index.md`。`research-progress.py` 与 `research-watch.py` 独立运行：前者刷新首页四问与未登记查漏摘要，后者负责官网巡检、原主控交付登记和只读跨目录查漏（图 2 绘制的是原有核心链，新增进度与查漏闭环详见 [`docs/research-progress.md`](docs/research-progress.md) 与 [`docs/auto-deposit-and-discovery.md`](docs/auto-deposit-and-discovery.md)）。
 
 ---
 
@@ -120,19 +121,26 @@ academic-llm-wiki/
 │   ├── research-vault/SKILL.md      # 学术知识库读写与防幻觉规则技能包
 │   └── scanned-pdf-to-markdown/     # 扫描版/纯图片 PDF 一句话免费离线转带页码 Markdown 技能包（Mac + Windows）
 ├── config/
+│   ├── research-progress.json       # 在研项目与交付报告路径配置（默认含合成示例 demo-panel）
+│   ├── research-discovery.example.json # 跨目录查漏白名单示例（标准目录 + 共享目录 + 独立配额）
 │   ├── research-watch.json          # CHARLS / CFPS 官网每日 10:00 变更巡检配置
-│   └── global-agent-context/        # 三端（Claude / Codex / Antigravity）全局规则单源编译与一键安装模板（v1.1.0）
+│   └── global-agent-context/        # 三端（Claude / Codex / Antigravity）全局规则单源编译与一键安装模板（v1.2.0）
+├── reports/
+│   └── demo/family-panel.md         # 合成演示报告（用于演练进度检测、复核令牌与首页刷新）
 ├── tools/                           # 零 AI 依赖的纯 Python 确定性校验与维护脚本
 │   ├── wiki-lint.py                 # 全库体检：双链/锚点 + YAML 契约 + Bases 过滤 + 引文联检
 │   ├── quote-check.py               # 逐字引文与来源版本一致性核验（防模型编造引文）
 │   ├── source_registry.py           # 来源指纹登记与定位切片核对
 │   ├── ingest-scanned-pdf.py        # 扫描版中英文 PDF 多进程 OCR 转双页码锚点 Markdown 并登记快照
 │   ├── verify-pdf-quote.py          # 论文双引号直引前秒级导出原扫描 PDF 单页高清 PNG 供字形终核
-│   ├── research-watch.py            # 官网更新定时巡检 + 任务收尾候选入队（无 LLM 调用）
+│   ├── research-progress.py         # 在研项目四问进度刷新、只读原件查询（--current）与原主控复核（--review）
+│   ├── research-watch.py            # 官网巡检 + 原主控登记（独占/共享目录）+ 防饥饿跨目录查漏（无 LLM）
 │   ├── research-commit.py           # 多 Agent 并发安全的精确文件白名单 Git 提交器
 │   ├── build-research-nav.py        # 从卡片属性自动同步 wiki/index.md 路由目录
-│   └── launchd/                     # macOS 每日 10:00 自动巡检 LaunchAgent 模板
+│   └── launchd/                     # macOS 官网巡检与 300 秒进度刷新 LaunchAgent 模板
 ├── docs/
+│   ├── research-progress.md                 # 在研项目四问追踪、复核令牌与恢复操作指南
+│   ├── auto-deposit-and-discovery.md        # 跨目录自动登记、共享目录隔离与防饥饿查漏指南
 │   ├── scanned-pdf-ocr-guide.md             # 8 款扫描 PDF 转 Markdown 工具真书实测横评与三步操作手册
 │   └── global-context-engineering-guide.md  # 三端全局 Context Engineering 实战指南与四份展开版配置模板
 └── tests/                           # 确定性工具链单元测试套件
@@ -177,7 +185,7 @@ ln -sfn ~/Documents/brain/skills/scanned-pdf-to-markdown ~/.gemini/skills/scanne
 在你的全局规则文件（如 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md` 或 WorkBuddy 的全局指令设置）中加一行薄入口即可：
 > `涉及论文选题、方法数据复用、文稿润色或研究进度更新时，先读 ~/Documents/brain/CLAUDE.md 与 ~/Documents/brain/wiki/index.md（按需点名读 3–6 张卡）。`
 
-若希望一次性配齐 **Claude Code / Codex CLI / Antigravity CLI 三端全局 Context Engineering**（解决 Codex 不展开 `@路径` 导入、Antigravity 禁谄媚/覆盖 `<PLAN>` 免复述指令/画等宽线框表、Goal 防死循环熔断与四段式进度汇报，自动备份原有全局配置并支持一键回滚）：
+若希望一次性配齐 **Claude Code / Codex CLI / Antigravity CLI 三端全局 Context Engineering**（解决 Codex 不展开 `@路径` 导入、Antigravity 禁谄媚/请求在对话中给完整计划/画等宽线框表、Goal 防死循环熔断与四段式进度汇报，自动备份原有全局配置并支持一键回滚）：
 ```bash
 # 一键编译同步至 ~/.claude/CLAUDE.md、~/.codex/AGENTS.md、~/.gemini/GEMINI.md
 python3 ~/Documents/brain/config/global-agent-context/sync_agent_context.py --sync
@@ -202,15 +210,18 @@ Agent 会自动按四步协议完成：
 
 ---
 
-## 四、日常最低成本使用方式（不用手动维护卡片！）
+## 四、日常最低成本使用方式（接手未完成项目与自动查漏）
 
-平时写论文、跑回归完全不用分心当“笔记管理员”，只在**遇到真实深坑**或**阶段任务收尾**时用两句话：
+平时写论文、跑回归不用分心当“笔记管理员”，核心动作只有三步：
 
-1. **每次论文任务结束时，对当前 Agent 发一句口令**：
-   > `收尾，把这次确认的事实和新想法记进 brain`
-2. **随时在终端花 1 秒钟跑确定性结构与引文体检**：
+1. **先看首页四问与合成演示**：打开 [`00_研究总控台.md`](00_研究总控台.md) 与合成报告 [`reports/demo/family-panel.md`](reports/demo/family-panel.md)，可直接体验变动检测、复核令牌与首页刷新（详操作见 [`docs/research-progress.md`](docs/research-progress.md)）；跨项目目录查漏与共享目录登记见 [`docs/auto-deposit-and-discovery.md`](docs/auto-deposit-and-discovery.md)。
+2. **阶段交付主动更新（或口令触发）**：完成阶段交付、发现实质阻碍或交接时，由原主控更新项目页与相关卡片（也可随时发送 `收尾，把这次确认的事实和新想法记进 brain`）。
+3. **1 秒确定性自检与进度刷新**：
    ```bash
-   cd ~/Documents/brain && .venv/bin/python tools/wiki-lint.py --strict
+   cd ~/Documents/brain
+   .venv/bin/python tools/research-progress.py
+   .venv/bin/python tools/research-progress.py --current all
+   .venv/bin/python tools/wiki-lint.py --strict
    ```
    示例输出：
    ```text
@@ -222,8 +233,8 @@ Agent 会自动按四步协议完成：
    BASE: 新增长点雷达.base/待样本核查与新波次解锁: 1 matching cards (UI not checked)
    BASE: 文风与术语规则.base/个人文风、采用语料与排版经验: 1 matching cards (UI not checked)
    BASE: 文风与术语规则.base/科研高复用Prompt模板库: 1 matching cards (UI not checked)
-   wiki-lint: 0 错误, 0 警告 | 活跃卡片 9 | 双链 44 | 本地链接 0
-   quote-check: 0 个问题 / 18 引用与证据项 / 9 页；仅文本、版本与定位一致性，科学解释另行复核
+   wiki-lint: 0 错误, 0 警告 | 活跃卡片 10 | 双链 51 | 本地链接 6
+   quote-check: 0 个问题 / 20 引用与证据项 / 10 页；仅文本、版本与定位一致性，科学解释另行复核
    ```
 
 ---
@@ -237,6 +248,8 @@ Agent 会自动按四步协议完成：
 - 每日官网巡检只把变化放进待办队列，不调用大模型；launchd 模板只适用于 macOS。
 - 扫描 PDF 技能首次使用时，经你同意后才在本机安装 MinerU 和模型（约 1.4 GB 磁盘）。技能安装的 MinerU 4.x 采用 [MinerU Open Source License](https://github.com/opendatalab/MinerU/blob/mineru-4.4.0-released/LICENSE.md)（以 Apache-2.0 为基础，另附商用门槛和在线服务署名条款），不随本仓分发。
 - `AGENTS.md`、`GEMINI.md` 只是指向 `CLAUDE.md` 的软链接；各客户端是否自动读取这些文件，本仓没有记录，以你所用客户端的实际加载为准。
+- 跨目录发现（`discover-projects`）仅做只读元数据扫描，不自动立项、不读聊天全文、不安装全局 Hook；文件变化提示与登记入队均不等于研究结论采纳。
+- 规划中的轻量跨工具现场反馈收件箱（dogfooding inbox）仍处于设计阶段，尚未在本仓实现。
 
 <a id="check"></a>
 
@@ -250,10 +263,10 @@ python3 tools/wiki-lint.py --strict
 python3 -m unittest discover -s tests -v
 ```
 
-`wiki-lint.py --strict` 的输出见上一节的示例。2026-12-05 对 `7d1ef2b` 重跑，输出与示例逐字相同，退出码 `0`。单元测试覆盖引文核验、来源登记、扫描 PDF 转换、官网巡检、白名单提交和全局规则同步。下面是本机 Python 3.13 的运行结尾；用时随机器而变，CI 上同一提交约 3 秒：
+`wiki-lint.py --strict` 的输出见上一节的示例（`0 错误, 0 警告 | 活跃卡片 10 | 双链 51 | 本地链接 6`；`quote-check: 0 个问题 / 20 引用与证据项 / 10 页`）。单元测试覆盖引文核验、来源登记、扫描 PDF 转换、项目四问进度刷新、跨目录自动登记与共享目录隔离、防饥饿配额、敏感信息阻断、官网巡检、白名单提交和全局规则同步。下面是本机实测的运行结尾；用时随机器而变：
 
 ```text
-Ran 100 tests in 29.662s
+Ran 173 tests in 19.334s
 
 OK
 ```
@@ -298,6 +311,7 @@ OK
 
 | 版本 | 改动 | 发布日期 |
 | --- | --- | --- |
+| Unreleased（拟发布 `v0.2.0`） | 新增通用项目进度面板 `research-progress.py`（四问核验、`--current`/`--review`/`--scheduled`）、升级 `research-watch.py`（原主控自动登记、独占/共享目录隔离、顶层与日期前缀交接发现、每父目录独立配额与浅层优先、凭据与个案拦截）、新增合成示例 `demo-panel` 与 `global-agent-context` v1.2.0；全量测试增至 173/173。 | 待发布 |
 | [global-agent-context-v1.1.0](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.1.0) | 新增 9 项跨 agent 工程规则，加强交接与核验保护；随包测试 7/7、全库 100/100 通过。 | 2026-12-01 |
 | [global-agent-context-v1.0.2](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.0.2) | 迁入的相对导入改写为绝对路径，保留较长的既有本地规则；直接改生成文件时告警，回滚时保全已编辑的文件。 | 2026-12-01 |
 | [global-agent-context-v1.0.1](https://github.com/lzhs1995/academic-llm-wiki/releases/tag/global-agent-context-v1.0.1) | 安装与回滚时保留既有软链和个人规则；改进重复同步与 Windows 说明。 | 2026-12-01 |

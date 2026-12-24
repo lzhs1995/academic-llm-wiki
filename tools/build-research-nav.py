@@ -24,7 +24,7 @@ def build_index(root: Path) -> str:
         '---',
         'type: meta',
         'title: 研究知识库路由',
-        'updated: 2026-11-18',
+        'updated: 2026-12-25',
         '---',
         '',
         '# 研究知识库路由（Wiki Index）',

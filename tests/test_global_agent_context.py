@@ -31,10 +31,16 @@ class TestGlobalAgentContext(unittest.TestCase):
         self.assertTrue(SCRIPT_PATH.is_file())
         self.assertTrue(GUIDE_PATH.is_file())
         version = (PKG_DIR / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "1.1.0")
+        self.assertEqual(version, "1.2.0")
         common_txt = (PKG_DIR / "rules" / "common-core.md").read_text(encoding="utf-8")
-        for required in ("复述并说计划", "增量融合", "脱离 Agent 黑箱", "落盘 ≠ 生效", "四核铁律", "开源调研与 GitHub 三查规范"):
+        for required in ("复述并说计划", "增量融合", "脱离 Agent 黑箱", "落盘 ≠ 生效", "四核铁律", "开源调研与 GitHub 三查规范", "40 GB", "20 GB", "项目维护进度页", "共享目录登记"):
             self.assertIn(required, common_txt)
+        blocks = re.findall(r"```markdown\n(.*?)\n```", GUIDE_PATH.read_text(encoding="utf-8"), flags=re.S)
+        expected = []
+        for template in ("common-core.md", "claude-extra.md", "agy-extra.md", "codex-extra.md"):
+            rule = (PKG_DIR / "rules" / template).read_text(encoding="utf-8").strip()
+            expected.append(rule.replace("{{HOME}}", "<YOUR_HOME>").replace("{{INLINE_COMMON_CORE}}", common_txt.strip()))
+        self.assertEqual(blocks, expected)
         for excluded in ("明文完整打印", "见 secrets"):
             self.assertNotIn(excluded, common_txt)
         for name in ("common-core.md", "claude-extra.md", "codex-extra.md", "agy-extra.md"):

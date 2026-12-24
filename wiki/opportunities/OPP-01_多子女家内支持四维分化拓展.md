@@ -23,7 +23,7 @@ evidence:
 
 返回 [[wiki/index|Wiki 路由目录]] · [[wiki/variables/家内多维差异构造字典(均值-标准差-性别差-长幼差)|构造字典]]
 
-- **当前状态**：`verifying`（每日 10:00 自动监测 CHARLS / CFPS 官网更新；在未完成微观探针核验前不提前标为 `data_ready`）。
+- **当前状态**：`verifying`（配置定时任务后才检查 CHARLS / CFPS 官网更新，在未完成微观探针核验前不提前标为 `data_ready`）。
 - **最小核查步骤**：输出 `eligibility_flow.csv`、`missingness.csv` 与 `within_family_metrics.csv`，核实有效簇数与均值—方差有界依赖。
 
 > "长幼差亦须明确“最年长减最年幼”与“最年长减其余子女均值”是不同估计对象，必须分别命名。" — raw/demo/panel_survey_notes.md

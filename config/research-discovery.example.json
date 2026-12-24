@@ -1,0 +1,11 @@
+{
+  "parents": [
+    "/path/to/workspace/research-projects",
+    "/path/to/workspace/industry-briefs"
+  ],
+  "shared_parents": [
+    "/path/to/workspace/shared-writing-and-slides",
+    "/path/to/workspace/shared-ops-handoffs"
+  ],
+  "per_parent_limit": 20000
+}

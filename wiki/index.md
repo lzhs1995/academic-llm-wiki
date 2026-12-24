@@ -1,7 +1,7 @@
 ---
 type: meta
 title: 研究知识库路由
-updated: 2026-11-18
+updated: 2026-12-25
 ---
 
 # 研究知识库路由（Wiki Index）
@@ -12,6 +12,7 @@ Agent 开始任务时先读本页定位相关卡片；初次按需读取 3–6 �
 ## 项目与研究共识
 
 - [[wiki/status/portfolio-and-progress|在研项目与权威定稿总账（示例）]] — 见卡片适用范围
+- [[wiki/status/projects/demo-panel|示例 · 两次访问中能否认出同一个孩子]] — verifying
 - [[wiki/status/research-persona-and-consensus|研究人格与跨Agent学术共识（示例）]] — 见卡片适用范围
 
 ## 论文资产
